@@ -628,3 +628,11 @@ html.lb-lock{overflow:hidden}
   .carousel .car-bar{margin-top:8px}
 }
 @media (min-width:720px){.metrics.four{grid-template-columns:repeat(4,1fr)}}
+/* hero credentials */
+.hero .creds{margin:18px 0 26px;max-width:46ch;display:grid;gap:8px}
+.creds p{margin:0}
+.creds-deg{font-size:1rem;font-weight:600;color:var(--ink);line-height:1.4}
+.creds-deg span{color:var(--ink-3);margin:0 2px}
+.creds-fel{font-size:.875rem;line-height:1.65;color:var(--ink-3);text-wrap:pretty}
+.fel-lead{display:block;color:var(--ink-2);font-weight:500}
+.fel-list{letter-spacing:.04em;font-weight:500;font-variant-numeric:tabular-nums}
