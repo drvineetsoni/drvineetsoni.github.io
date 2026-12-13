@@ -158,7 +158,7 @@
 
   /* ---------- image viewer: tap any photo; arrows, swipe, keys, caption ---------- */
   (function () {
-    var ICON = function (n) { return '<svg class="ico" aria-hidden="true"><use href="assets/icons/sprite.svg#i-' + n + '"/></svg>'; };
+    var ICON = function (n) { return '<svg class="ico" aria-hidden="true"><use href="/assets/icons/sprite.svg#i-' + n + '"/></svg>'; };
     var imgs = $$('main img').filter(function (im) { return !im.closest('a,button,.cover,.drawer,.pcard,[data-no-zoom]'); });
     if (!imgs.length) return;
     function groupOf(im) { return im.closest('[data-carousel],.gallery,.photo-grid') || im; }

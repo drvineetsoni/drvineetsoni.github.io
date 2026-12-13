@@ -4,7 +4,7 @@
   'use strict';
   var d = document, P = window.PUBS || [], M = window.META || {}, S = window.SITE || {};
   var $ = function (s, c) { return (c || d).querySelector(s); };
-  var ICON = 'assets/icons/sprite.svg#i-';
+  var ICON = '/assets/icons/sprite.svg#i-';
   function ic(n, cls) { return '<svg class="ico' + (cls ? ' ' + cls : '') + '" aria-hidden="true"><use href="' + ICON + n + '"/></svg>'; }
   function esc(s) { return String(s || '').replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
@@ -50,7 +50,7 @@
   }
   function cover(p, big) {
     var ci = coverInfo(p), k = p.k[0] || 'bio';
-    var img = ci ? '<img src="assets/img/species/' + ci[1] + (big ? '' : '') + '.webp" alt="" loading="lazy" decoding="async">' : '<span class="pattern"></span>';
+    var img = ci ? '<img src="/assets/img/species/' + ci[1] + (big ? '' : '') + '.webp" alt="" loading="lazy" decoding="async">' : '<span class="pattern"></span>';
     var cit = p.c ? '<span class="cit">' + ic('quote') + S.fmt(p.c, 0) + ' cited</span>' : (p.pre ? '<span class="cit">Preprint</span>' : '');
     var SHORT = { bio: 'Photosynthesis', tox: 'Pollutants', crop: 'Crop stress', res: 'Resilience', cons: 'Conservation', bio2: 'Plant biology' };
     var kw = p.kw || (ci ? ci[2] : SHORT[k]);
