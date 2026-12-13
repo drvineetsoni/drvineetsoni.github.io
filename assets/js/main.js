@@ -75,20 +75,47 @@
   window.SITE = { fmt: fmt, countUp: countUp, roll: roll, observe: null };
 
   /* one observer for everything that animates in */
+  var pending = [];
+  function reveal(el) {
+    if (el.__in) return; el.__in = 1;
+    el.classList.add('in');
+    if (el.hasAttribute('data-count')) roll(el);
+    if (io) io.unobserve(el);
+  }
   var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (entries) {
-    entries.forEach(function (en) {
-      if (!en.isIntersecting) return;
-      var el = en.target;
-      el.classList.add('in');
-      if (el.hasAttribute('data-count')) roll(el);
-      io.unobserve(el);
+    entries.forEach(function (en) { if (en.isIntersecting) reveal(en.target); });
+  }, { rootMargin: '0px 0px 0px 0px', threshold: 0 }) : null;
+  /* safety net: a fast flick, a background tab or a browser quirk can make the
+     observer miss an element; anything on screen or already scrolled past is
+     revealed after each scroll settles, so nothing can stay hidden. */
+  function sweep() {
+    var vh = window.innerHeight || root.clientHeight;
+    pending = pending.filter(function (el) {
+      if (el.__in) return false;
+      if (!el.isConnected) return false;
+      var r = el.getBoundingClientRect();
+      if (r.top < vh && (r.bottom > 0 || r.top < 0)) {
+        // inside a sideways carousel, only reveal what is (nearly) in view horizontally
+        var track = el.closest && el.closest('.car-track');
+        if (track) { var t = track.getBoundingClientRect(); if (r.left > t.right + 40 || r.right < t.left - 40) return true; }
+        reveal(el); return false;
+      }
+      return true;
     });
-  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 }) : null;
+  }
+  var sweepT = 0;
+  function sweepSoon() { clearTimeout(sweepT); sweepT = setTimeout(sweep, 140); }
+  window.addEventListener('scroll', sweepSoon, { passive: true });
+  window.addEventListener('resize', sweepSoon, { passive: true });
+  window.addEventListener('load', function () { setTimeout(sweep, 300); });
+  d.addEventListener('scroll', function (e) { if (e.target && e.target.classList && e.target.classList.contains('car-track')) sweepSoon(); }, { passive: true, capture: true });
+  setTimeout(sweep, 1200);
   function observe(scope) {
     $$('.rv,.reveal-img,.chart,.hbar,.ojip,.stolon,.pcard,[data-count]', scope).forEach(function (el) {
       if (el.__seen) return; el.__seen = 1;
-      if (io) io.observe(el); else { el.classList.add('in'); if (el.hasAttribute('data-count')) roll(el); }
+      if (io) { io.observe(el); pending.push(el); } else reveal(el);
     });
+    sweepSoon();
   }
   window.SITE.observe = observe;
   /* auto-stagger children of [data-stagger] */

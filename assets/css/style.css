@@ -636,3 +636,9 @@ html.lb-lock{overflow:hidden}
 .creds-fel{font-size:.875rem;line-height:1.65;color:var(--ink-3);text-wrap:pretty}
 .fel-lead{display:block;color:var(--ink-2);font-weight:500}
 .fel-list{letter-spacing:.04em;font-weight:500;font-variant-numeric:tabular-nums}
+/* v7: reveals can never hide content */
+.reveal-img{clip-path:inset(3% 3% 3% 3% round 14px);transition:clip-path 1s var(--ease-out)}
+.reveal-img.in{clip-path:inset(0 0 0 0 round 0)}
+.reveal-img img{transform:scale(1.06)}
+.no-js .rv,.no-js .reveal-img,.no-js .reveal-img img,.no-js .pcard{opacity:1!important;transform:none!important;clip-path:none!important}
+.foot-mail a{min-height:40px;padding:4px 0}
